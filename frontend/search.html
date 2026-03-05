@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Фильтр истории</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Car Damage</div>
+  <nav>
+    <a href="index.html">Главная</a>
+  </nav>
+</header>
+
+
+<div class="container">
+
+  <div class="card filters">
+    <h2>Фильтр повреждений</h2>
+
+    <label><input type="checkbox"> Scratch</label>
+    <label><input type="checkbox"> Dent</label>
+    <label><input type="checkbox"> Crack</label>
+    <label><input type="checkbox"> Broken glass</label>
+
+    <button>Применить фильтр</button>
+  </div>
+
+  <div class="card">
+    <h2>История запросов</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Повреждение</th>
+          <th>Уверенность</th>
+          <th>Результат</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>14.02.2026</td>
+          <td>Dent</td>
+          <td>0.94</td>
+          <td><a href="result.html">Открыть</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

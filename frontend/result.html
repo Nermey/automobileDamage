@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Результат анализа</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Car Damage</div>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="filter.html">Фильтр</a>
+  </nav>
+</header>
+
+
+<div class="container">
+
+  <div class="card">
+    <h2>Результат анализа YOLO</h2>
+
+    <p><strong>Модель:</strong> YOLOv8 custom (Car Damage Detection)</p>
+    <p><strong>Количество найденных объектов:</strong> 2</p>
+
+    <img src="sample_result.jpg" alt="Результат YOLO" class="result-image">
+
+    <div class="damage-box">
+      <strong>1. Dent</strong><br>
+      Confidence: 0.94<br>
+      Bounding Box: (x1=120, y1=80, x2=340, y2=260)
+    </div>
+
+    <div class="damage-box">
+      <strong>2. Scratch</strong><br>
+      Confidence: 0.88<br>
+      Bounding Box: (x1=400, y1=150, x2=520, y2=300)
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
