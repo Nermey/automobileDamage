@@ -1,15 +1,16 @@
 """Файл содержит класс для работы с сущностью user в БД"""
 from db.database import session
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from db.model import User
 from schemas.user import User as UserModel
 from fastapi import HTTPException
 from db.helpers import get_password_hash, verify_password
 
-#TODO разобраться со статус кодами
+
 class UserORM:
     @staticmethod
-    async def add_new_user(user: UserModel) -> None:
+    async def add_new_user(user: UserModel) -> tuple[int, bool]:
         """Добавить нового пользователя
 
         Args:
@@ -24,13 +25,25 @@ class UserORM:
 
             try:
                 conn.add(new_user)
+                await conn.flush()
+
+                user_id = new_user.id
+                is_admin = new_user.is_admin
+
                 await conn.commit()
-            except Exception as e:
-                raise e
-                #raise HTTPException(status_code=409, detail="User is already exist")  # TODO вернуть id нового пользователя так можно так что ищи
+
+                return user_id, is_admin
+
+            except IntegrityError:
+                await conn.rollback()
+                raise HTTPException(status_code=409, detail="User is already exist")
+
+            except Exception:
+                await conn.rollback()
+                raise HTTPException(status_code=500)
 
     @staticmethod
-    async def authenticate(email, password):
+    async def authenticate(email, password) -> tuple[int, bool]:
         """Пройти аутентификацию
 
         Args:
@@ -42,13 +55,10 @@ class UserORM:
             res = await conn.execute(query)
             user = res.scalars().first()
 
-            if user is None:
-                raise HTTPException(status_code=404, detail="user not found")
+            if not verify_password(password, user.password) or user is None:
+                raise HTTPException(status_code=401, detail="incorrect email or password")
 
-            if not verify_password(password, user.password):
-                raise HTTPException(status_code=401, detail="incorrect password")
-
-            return user.id
+            return user.id, user.is_admin
 
     @staticmethod
     async def update_user_data(user_id, **data):
